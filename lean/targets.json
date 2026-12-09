@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-233640-9558-NikolovSnakePolynomialChebyshevExpansion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\in\\mathbb{N}$ and let $\\mathcal P_n=\\{p\\in\\mathbb R[x]:\\deg p\\le n\\}$, with the zero polynomial included. Let $\\mu:[-1,1]\\to[0,\\infty)$ be continuous, even and convex. Assume that there exists a nonzero $p\\in\\mathcal P_n$ satisfying $|p(x)|\\le\\mu(x)$ for all $x\\in[-1,1]$.\n\nA polynomial $\\omega\\in\\mathcal P_n$ is the oriented $n$th snake polynomial associated with $\\mu$ if\n$$\n|\\omega(x)|\\le\\mu(x)\\qquad(x\\in[-1,1]),\n$$\nand there are alternation points\n$$\n1\\ge\\tau_0>\\tau_1>\\cdots>\\tau_n\\ge-1,\n\\qquad \\omega(\\tau_i)=(-1)^i\\mu(\\tau_i)\\quad(0\\le i\\le n).\n$$\n\nNikolov conjectures that for every such $n$, $\\mu$ and $\\omega$, there exist real numbers $a_0,\\ldots,a_n\\ge0$ such that\n$$\n\\omega(x)=\\sum_{k=0}^{n} a_k T_k(x),\n$$\nwhere $T_k$ is the Chebyshev polynomial of the first kind. Is this assertion true?",
+          "title": "Nikolov’s conjecture on nonnegative Chebyshev expansions of snake polynomials",
+          "value": "The original paper explains that nonnegative or sign-alternating Chebyshev expansions are sufficient for a snake polynomial to attain both Markov and Duffin–Schaeffer derivative bounds with a majorant. The conjecture tests the sufficiency of the continuous even convex majorant hypothesis for the nonnegative expansion property."
+        },
+        "zh": {
+          "statement": "设 $n\\in\\mathbb{N}$，$\\mathcal P_n=\\{p\\in\\mathbb R[x]:\\deg p\\le n\\}$ 为次数不超过 $n$ 的实系数多项式集合，包含零多项式。设 $\\mu:[-1,1]\\to[0,\\infty)$ 连续、为偶函数且为凸函数。假设存在非零的 $p\\in\\mathcal P_n$，使得对所有 $x\\in[-1,1]$ 都有 $|p(x)|\\le\\mu(x)$。\n\n若 $\\omega\\in\\mathcal P_n$ 满足\n$$\n|\\omega(x)|\\le\\mu(x)\\qquad(x\\in[-1,1]),\n$$\n且存在交错点\n$$\n1\\ge\\tau_0>\\tau_1>\\cdots>\\tau_n\\ge-1,\n\\qquad \\omega(\\tau_i)=(-1)^i\\mu(\\tau_i)\\quad(0\\le i\\le n),\n$$\n则称 $\\omega$ 为与 $\\mu$ 对应的、具有上述定向的 $n$ 阶蛇形多项式。\n\nNikolov 猜想，对每个满足以上条件的 $n$、$\\mu$ 和 $\\omega$，都存在实数 $a_0,\\ldots,a_n\\ge0$，使得\n$$\n\\omega(x)=\\sum_{k=0}^{n} a_k T_k(x),\n$$\n其中 $T_k$ 为第一类切比雪夫多项式。该断言是否成立？",
+          "title": "Nikolov 关于蛇形多项式的非负切比雪夫展开猜想",
+          "value": "原文说明，具有非负或符号交替切比雪夫展开的蛇形多项式可同时达到带控制函数的 Markov 与 Duffin–Schaeffer 导数界。该猜想考察非负连续偶凸控制函数是否足以保证非负展开。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Geno Nikolov"
+        ],
+        "locator": "Geno Nikolov’s contribution, PDF and printed p. 8, “Conjecture (G.N.)”; definition of the majorant, admissibility and snake conditions (a), (b) on p. 6.",
+        "path": "README.md",
+        "prior_credit": "Geno Nikolov posed the conjecture in the 2023 collection. TrureTuring records a formal refutation in D5.S3.Analytic.Chebyshev.SnakeChebyshevExpansionRefutation.result at commit b253d330cf4d798996da941c53ba792e34f46e40, using a continuous even convex majorant and a degree-six snake with a negative constant Chebyshev coefficient.",
+        "revision": "e8e8644acd962824c1f717c8b02e0867f380e102",
+        "sha256": "06002b22902cab42467a7eb16b9c38e55c7e1f49a8c2ece7d10d7b3785fd93e0"
+      },
+      "state": "preparing",
+      "target_digest": "90ed7a80e2b6af780703eadca072e60d85f6f43364779768b64de4fe80f3deba"
+    }
+  }
 }
