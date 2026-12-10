@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 only constants occur. If natural numbers in the source start at one, the additional constant case follows from the oriented contact and nonnegative majorant.",
+      "clause": "degree-domain",
+      "conclusion": "Every polynomial in that class meeting the snake definition is subject to the same expansion assertion.",
+      "definitions": "Real polynomial type and natDegree give the intended degree-bounded class, including zero whose natDegree is zero.",
+      "dependencies": "Mathlib real polynomials and natural degree provide the degree-bounded class.",
+      "hypotheses": "Membership of the snake and of the admissible witness is enforced by the respective natDegree inequalities.",
+      "nonvacuity": "The constant majorant one admits the constant polynomial one even for n = 0.",
+      "quantifiers": "The source ranges over natural degree bounds n and real polynomials of degree at most n; the target uses n : ℕ and ω : ℝ[X].",
+      "scope_and_credit": "Paper p. 6 lines 321–325 defines the real polynomial class; the conjecture belongs to Geno Nikolov on p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Set.Icc includes both endpoints. The statement permits zeros and nonsmooth convex majorants.",
+      "clause": "majorant",
+      "conclusion": "The expansion applies to every qualifying majorant and every associated oriented snake.",
+      "definitions": "ContinuousOn and ConvexOn express interval continuity and convexity; nonnegativity and reflection equality encode the codomain and evenness.",
+      "dependencies": "Mathlib supplies ContinuousOn and ConvexOn; values of μ outside the interval are immaterial.",
+      "hypotheses": "All four conditions in the conjecture on p. 8 are premises alongside the admissibility from p. 6.",
+      "nonvacuity": "The constant positive majorant one satisfies all four properties and admits nonzero constants.",
+      "quantifiers": "The universal quantifier ranges over real functions μ, with all four conditions imposed on the same closed interval.",
+      "scope_and_credit": "Paper p. 6 lines 323–325 and p. 8 lines 405–407 establish Nikolov’s majorant requirements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero majorant cannot admit a nonzero polynomial vanishing throughout the interval, so the premise excludes that case.",
+      "clause": "admissibility",
+      "conclusion": "Once this premise holds, every snake obeying the two characterization conditions is subject to the expansion.",
+      "definitions": "The witness is a real polynomial, with p ≠ 0 and a degree bound. Absolute value represents the source two-sided bound.",
+      "dependencies": "Polynomial.eval, Set.Icc and absolute value implement the pointwise inequality for the witness.",
+      "hypotheses": "The source on p. 6 requires a nonzero admissible polynomial, and the target explicitly retains this premise.",
+      "nonvacuity": "The constant polynomial one for μ identically one is an admissible witness for any natural degree bound.",
+      "quantifiers": "For each μ and n the target assumes existence of a witness p, before quantifying over every snake ω.",
+      "scope_and_credit": "Paper p. 6 lines 323–325 supplies this premise for associated snakes used in the p. 8 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are bounded and equality is permitted. At any zero of μ the bound forces ω to vanish.",
+      "clause": "snake-bound",
+      "conclusion": "Every snake satisfying the pointwise bound and alternation is eligible for the conjectured expansion.",
+      "definitions": "nikolovIsSnake combines degree and absolute-value bound with the ordered contact condition.",
+      "dependencies": "Mathlib real polynomial evaluation and Set.Icc implement this condition.",
+      "hypotheses": "Source condition (a) imposes the bound over the entire interval, including points outside the finite contact set.",
+      "nonvacuity": "For μ identically one and n = 0, the constant polynomial one meets the bound and has an oriented contact.",
+      "quantifiers": "For every x in the closed interval the bound holds for the same ω and μ selected in the universal statement.",
+      "scope_and_credit": "Paper p. 6 line 327 is condition (a) of Geno Nikolov’s definition and is retained in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 strict decrease is vacuous and the single contact lies in the interval. Zero majorant values permit zero contact values.",
+      "clause": "alternation",
+      "conclusion": "The expansion concerns the snake with the source condition (b) orientation, and the finite contact relation is a hypothesis.",
+      "definitions": "Fin (n + 1) indexes the positions from zero; StrictAnti enforces strict decrease and endpoint bounds put all positions in the interval.",
+      "dependencies": "Mathlib Fin, Fin.last and StrictAnti supply the ordered indices; powers of negative one express parity.",
+      "hypotheses": "The degree and global bound remain required; the contact multiplier begins at positive one and alternates by parity.",
+      "nonvacuity": "For μ identically one and constant polynomial one at n = 0, τ₀ = 0 witnesses the contact conditions.",
+      "quantifiers": "There exist n+1 indexed contact positions, and at every index i from zero through n the specified equality holds.",
+      "scope_and_credit": "Paper p. 6 lines 328–332 gives condition (b); (a) and (b) characterize the oriented snake, so uniqueness is unnecessary as a separate premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero and index n are included. Coefficients can be zero and extension by zeros beyond n leaves the sum unchanged.",
+      "clause": "nonnegative-expansion",
+      "conclusion": "All coefficients are nonnegative and the sum equals ω in the real polynomial ring, fixing the positive assertion as the target.",
+      "definitions": "A coefficient function on ℕ extends a finite vector by zeros above n; Finset.range (n + 1) enumerates exactly the displayed summands.",
+      "dependencies": "Polynomial.C embeds real coefficients, Chebyshev.T specifies the first kind, and Finset.range gives the finite sum.",
+      "hypotheses": "The four majorant conditions, admissibility, degree bound, domination and ordered contacts are premises of the universal assertion.",
+      "nonvacuity": "The constant snake one for constant majorant one has a₀ = 1 and all other coefficients zero.",
+      "quantifiers": "For each n, μ and qualifying snake ω the conclusion asserts existence of a real coefficient vector indexed from zero through n.",
+      "scope_and_credit": "Paper p. 8 lines 398–407 gives the expansion and Conjecture (G.N.). Class characterization and derivative extremal problems are independent questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial polynomials handle degrees zero and one, and the recurrence applies at every nonnegative k.",
+      "clause": "chebyshev-definition",
+      "conclusion": "Multiplication by constant polynomials and equality of polynomials express the displayed polynomial identity.",
+      "definitions": "The first-kind Chebyshev family has starting polynomials one and X and recurrence T(k+2)=2X T(k+1)−T(k).",
+      "dependencies": "Mathlib.RingTheory.Polynomial.Chebyshev defines the first-kind family; the fixed upstream proof uses that same family and its recurrence lemmas.",
+      "hypotheses": "Coefficients and the polynomial variable are real, and only indices zero through n occur in the sum.",
+      "nonvacuity": "The first-kind basis contains the constant polynomial one at index zero, giving the degree-zero example.",
+      "quantifiers": "The basis is indexed by nonnegative integers k, cast to integers for Mathlib Chebyshev.T.",
+      "scope_and_credit": "Paper p. 8 lines 398–407 names the first-kind polynomials; the frozen standard recurrence gives the named definition explicitly.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "da0e4b96dba423d0616c46521e092d84414a837f86a975ca301610360e2e68ab",
+  "repository": "lean4human/L4H-20261209-233640-9558-NikolovSnakePolynomialChebyshevExpansion",
+  "reviewer_operation": "site-review-JFuZUOmvxrBsLmXIhOiDNDjkNBj5Iq23pg0YVbnLZWU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently read the fixed paper at pp. 6 and 8, the exact frozen README and Target.lean, and the decoded English and Chinese publication fields. The seven clauses account for the real polynomial domain, all four majorant conditions, the nonzero admissibility premise, both oriented snake conditions, universal quantification and the nonnegative polynomial expansion in the first-kind Chebyshev basis. The source characterizes the oriented snake by these conditions. The other questions in the paper are separately identified, and the fixed refutation is attributed to TrureTuring.",
+  "source_digest": "06002b22902cab42467a7eb16b9c38e55c7e1f49a8c2ece7d10d7b3785fd93e0",
+  "target_id": "proposition"
+}

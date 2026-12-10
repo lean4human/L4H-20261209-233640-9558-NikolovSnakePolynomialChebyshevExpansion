@@ -24,6 +24,30 @@
           "value": "原文说明，具有非负或符号交替切比雪夫展开的蛇形多项式可同时达到带控制函数的 Markov 与 Duffin–Schaeffer 导数界。该猜想考察非负连续偶凸控制函数是否足以保证非负展开。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero gives a single contact and a constant nonnegative snake. Natural degree admits the zero polynomial, and coefficients may be zero. Strictly decreasing contacts permit equality at the interval endpoints. Values of μ can vanish subject to admissibility.",
+        "correspondence": {
+          "conclusion": "For every qualifying oriented snake there exist nonnegative real coefficients whose first-kind Chebyshev sum through degree n equals that polynomial.",
+          "correspondence": "The finite contact map and finite coefficient sum implement the exact bounds and indices. Extending the coefficient list by zeros and a function beyond the interval preserves the assertion.",
+          "definitions": "Real degree-bounded polynomials, continuous nonnegative even convex majorants on the closed interval, ordered alternating contacts, and first-kind Chebyshev polynomials match the frozen definitions.",
+          "hypotheses": "Four majorant properties, existence of a nonzero admissible polynomial, degree and pointwise domination of ω, and ordered alternating contacts are all retained.",
+          "reviewer": "site-review-JFuZUOmvxrBsLmXIhOiDNDjkNBj5Iq23pg0YVbnLZWU",
+          "scope": "The positive expansion conjecture includes source orientation and admissibility. The class characterization and Markov and Duffin–Schaeffer questions are independently identified.",
+          "source_statement": "Nikolov, arXiv:2312.07754v1, p. 8 Conjecture (G.N.), with the associated-snake definition on p. 6 and displayed expansion on p. 8."
+        },
+        "dependencies": "The target defines nikolovIsSnake using Mathlib ConvexOn, ContinuousOn, real polynomials, Fin and StrictAnti, and represents the expansion using Mathlib Chebyshev.T. The proof candidate imports the fixed TrureTuring refutation.",
+        "domains": "All coefficients and functions are real. The majorant conditions are restricted to the closed interval. n is natural, contacts use Fin (n+1), and the finite expansion is a polynomial identity.",
+        "evidence": {
+          "audit_sha256": "8b355aa1984d3415141d32f6bbeddb2e61cfb1918f5d8359519d8bebb1b34342",
+          "owner_pull_request": 1,
+          "proposal_sha256": "da0e4b96dba423d0616c46521e092d84414a837f86a975ca301610360e2e68ab"
+        },
+        "nonvacuity": "For μ identically one the constant polynomial one is a nonzero admissible witness for every n. At n = 0 it is a snake with a contact at zero and coefficient a₀ = 1.",
+        "preparer": "site-publication-e8e8644acd962824c1f717c8b02e0867f380e102",
+        "reviewer": "site-review-JFuZUOmvxrBsLmXIhOiDNDjkNBj5Iq23pg0YVbnLZWU",
+        "source_sha256": "06002b22902cab42467a7eb16b9c38e55c7e1f49a8c2ece7d10d7b3785fd93e0",
+        "target_digest": "90ed7a80e2b6af780703eadca072e60d85f6f43364779768b64de4fe80f3deba"
+      },
       "source": {
         "authors": [
           "Geno Nikolov"
@@ -34,7 +58,7 @@
         "revision": "e8e8644acd962824c1f717c8b02e0867f380e102",
         "sha256": "06002b22902cab42467a7eb16b9c38e55c7e1f49a8c2ece7d10d7b3785fd93e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "90ed7a80e2b6af780703eadca072e60d85f6f43364779768b64de4fe80f3deba"
     }
   }

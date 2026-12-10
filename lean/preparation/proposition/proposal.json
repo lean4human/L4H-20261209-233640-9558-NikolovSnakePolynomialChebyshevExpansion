@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\in\\mathbb{N}$ and let $\\mathcal P_n=\\{p\\in\\mathbb R[x]:\\deg p\\le n\\}$, with the zero polynomial included.",
+      "id": "degree-domain",
+      "lean_fragment": "ω.natDegree ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mu:[-1,1]\\to[0,\\infty)$ be continuous, even and convex.",
+      "id": "majorant",
+      "lean_fragment": "∀ μ : ℝ → ℝ, ContinuousOn μ (Set.Icc (-1) 1) →\n    (∀ x ∈ Set.Icc (-1 : ℝ) 1, 0 ≤ μ x) →\n    (∀ x ∈ Set.Icc (-1 : ℝ) 1, μ (-x) = μ x) →\n    ConvexOn ℝ (Set.Icc (-1 : ℝ) 1) μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that there exists a nonzero $p\\in\\mathcal P_n$ satisfying $|p(x)|\\le\\mu(x)$ for all $x\\in[-1,1]$.",
+      "id": "admissibility",
+      "lean_fragment": "(∃ p : ℝ[X], p ≠ 0 ∧ p.natDegree ≤ n ∧\n        ∀ x ∈ Set.Icc (-1 : ℝ) 1, |p.eval x| ≤ μ x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|\\omega(x)|\\le\\mu(x)\\qquad(x\\in[-1,1]),",
+      "id": "snake-bound",
+      "lean_fragment": "(∀ x ∈ Set.Icc (-1 : ℝ) 1, |ω.eval x| ≤ μ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1\\ge\\tau_0>\\tau_1>\\cdots>\\tau_n\\ge-1,\n\\qquad \\omega(\\tau_i)=(-1)^i\\mu(\\tau_i)\\quad(0\\le i\\le n).",
+      "id": "alternation",
+      "lean_fragment": "∃ τ : Fin (n + 1) → ℝ, StrictAnti τ ∧ τ 0 ≤ 1 ∧ -1 ≤ τ (Fin.last n) ∧\n      ∀ i : Fin (n + 1), ω.eval (τ i) = (-1) ^ (i : ℕ) * μ (τ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nikolov conjectures that for every such $n$, $\\mu$ and $\\omega$, there exist real numbers $a_0,\\ldots,a_n\\ge0$ such that\n$$\n\\omega(x)=\\sum_{k=0}^{n} a_k T_k(x),",
+      "id": "nonnegative-expansion",
+      "lean_fragment": "∀ ω : ℝ[X], nikolovIsSnake μ n ω →\n        ∃ a : ℕ → ℝ, (∀ k, 0 ≤ a k) ∧\n          ω = ∑ k ∈ Finset.range (n + 1), C (a k) * Chebyshev.T ℝ (k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first-kind Chebyshev polynomials are defined by $T_0(x)=1$, $T_1(x)=x$ and $T_{k+2}(x)=2xT_{k+1}(x)-T_k(x)$. The displayed expansion is a polynomial identity.",
+      "id": "chebyshev-definition",
+      "lean_fragment": "C (a k) * Chebyshev.T ℝ (k : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e8e8644acd962824c1f717c8b02e0867f380e102",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full universal conjecture, including the source admissibility premise and oriented contact conditions. The fixed TrureTuring refutation uses a degree-six snake, and the candidate transfers it to the admissible formulation.",
+      "credit": "Geno Nikolov posed Conjecture (G.N.) on p. 8 of Liudmyla Kryvonos’s 2023 collection, arXiv:2312.07754v1, with definitions on p. 6. The formal refutation is credited to TrureTuring, fixed commit b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "Nikolov studies nonnegative first-kind Chebyshev expansions of snake polynomials associated with majorants. The paper connects these expansions to simultaneous extremality in the Markov and Duffin–Schaeffer derivative problems with a majorant.",
+      "statement": "Let $n\\in\\mathbb{N}$ and let $\\mathcal P_n=\\{p\\in\\mathbb R[x]:\\deg p\\le n\\}$, with the zero polynomial included. Let $\\mu:[-1,1]\\to[0,\\infty)$ be continuous, even and convex. Assume that there exists a nonzero $p\\in\\mathcal P_n$ satisfying $|p(x)|\\le\\mu(x)$ for all $x\\in[-1,1]$.\n\nA polynomial $\\omega\\in\\mathcal P_n$ is the oriented $n$th snake polynomial associated with $\\mu$ if\n$$\n|\\omega(x)|\\le\\mu(x)\\qquad(x\\in[-1,1]),\n$$\nand there are alternation points\n$$\n1\\ge\\tau_0>\\tau_1>\\cdots>\\tau_n\\ge-1,\n\\qquad \\omega(\\tau_i)=(-1)^i\\mu(\\tau_i)\\quad(0\\le i\\le n).\n$$\n\nNikolov conjectures that for every such $n$, $\\mu$ and $\\omega$, there exist real numbers $a_0,\\ldots,a_n\\ge0$ such that\n$$\n\\omega(x)=\\sum_{k=0}^{n} a_k T_k(x),\n$$\nwhere $T_k$ is the Chebyshev polynomial of the first kind. Is this assertion true?",
+      "title": "Nikolov’s conjecture on nonnegative Chebyshev expansions of snake polynomials"
+    },
+    "zh": {
+      "contribution": "冻结目标完整表达原文猜想，保留控制函数条件、非零可行多项式前提以及交错点的定向。固定 TrureTuring 否证采用六次蛇形多项式反例，候选解答将其迁移到冻结目标。",
+      "credit": "猜想由 Geno Nikolov 提出，见 Liudmyla Kryvonos 汇编的 arXiv:2312.07754v1 第 8 页，定义见第 6 页。已有形式化否证归于 TrureTuring 固定提交 b253d330cf4d798996da941c53ba792e34f46e40。",
+      "motivation": "Nikolov 研究关联于非负控制函数的蛇形多项式何时具有第一类切比雪夫多项式的非负展开。原文将这一条件与带控制函数的 Markov 和 Duffin–Schaeffer 导数极值问题相联系。",
+      "statement": "设 $n\\in\\mathbb{N}$，$\\mathcal P_n=\\{p\\in\\mathbb R[x]:\\deg p\\le n\\}$ 为次数不超过 $n$ 的实系数多项式集合，包含零多项式。设 $\\mu:[-1,1]\\to[0,\\infty)$ 连续、为偶函数且为凸函数。假设存在非零的 $p\\in\\mathcal P_n$，使得对所有 $x\\in[-1,1]$ 都有 $|p(x)|\\le\\mu(x)$。\n\n若 $\\omega\\in\\mathcal P_n$ 满足\n$$\n|\\omega(x)|\\le\\mu(x)\\qquad(x\\in[-1,1]),\n$$\n且存在交错点\n$$\n1\\ge\\tau_0>\\tau_1>\\cdots>\\tau_n\\ge-1,\n\\qquad \\omega(\\tau_i)=(-1)^i\\mu(\\tau_i)\\quad(0\\le i\\le n),\n$$\n则称 $\\omega$ 为与 $\\mu$ 对应的、具有上述定向的 $n$ 阶蛇形多项式。\n\nNikolov 猜想，对每个满足以上条件的 $n$、$\\mu$ 和 $\\omega$，都存在实数 $a_0,\\ldots,a_n\\ge0$，使得\n$$\n\\omega(x)=\\sum_{k=0}^{n} a_k T_k(x),\n$$\n其中 $T_k$ 为第一类切比雪夫多项式。该断言是否成立？",
+      "title": "Nikolov 关于蛇形多项式的非负切比雪夫展开猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-233640-9558-NikolovSnakePolynomialChebyshevExpansion",
+  "review_scope": {
+    "boundary_cases": "Degree zero gives a single contact and a constant nonnegative snake. Natural degree admits the zero polynomial, and coefficients may be zero. Strictly decreasing contacts permit equality at the interval endpoints. Values of μ can vanish subject to admissibility.",
+    "correspondence": {
+      "conclusion": "For every qualifying oriented snake there exist nonnegative real coefficients whose first-kind Chebyshev sum through degree n equals that polynomial.",
+      "correspondence": "The finite contact map and finite coefficient sum implement the exact bounds and indices. Extending the coefficient list by zeros and a function beyond the interval preserves the assertion.",
+      "definitions": "Real degree-bounded polynomials, continuous nonnegative even convex majorants on the closed interval, ordered alternating contacts, and first-kind Chebyshev polynomials match the frozen definitions.",
+      "hypotheses": "Four majorant properties, existence of a nonzero admissible polynomial, degree and pointwise domination of ω, and ordered alternating contacts are all retained.",
+      "reviewer": "site-review-JFuZUOmvxrBsLmXIhOiDNDjkNBj5Iq23pg0YVbnLZWU",
+      "scope": "The positive expansion conjecture includes source orientation and admissibility. The class characterization and Markov and Duffin–Schaeffer questions are independently identified.",
+      "source_statement": "Nikolov, arXiv:2312.07754v1, p. 8 Conjecture (G.N.), with the associated-snake definition on p. 6 and displayed expansion on p. 8."
+    },
+    "dependencies": "The target defines nikolovIsSnake using Mathlib ConvexOn, ContinuousOn, real polynomials, Fin and StrictAnti, and represents the expansion using Mathlib Chebyshev.T. The proof candidate imports the fixed TrureTuring refutation.",
+    "domains": "All coefficients and functions are real. The majorant conditions are restricted to the closed interval. n is natural, contacts use Fin (n+1), and the finite expansion is a polynomial identity.",
+    "nonvacuity": "For μ identically one the constant polynomial one is a nonzero admissible witness for every n. At n = 0 it is a snake with a contact at zero and coefficient a₀ = 1.",
+    "preparer": "site-publication-e8e8644acd962824c1f717c8b02e0867f380e102",
+    "reviewer": "site-review-JFuZUOmvxrBsLmXIhOiDNDjkNBj5Iq23pg0YVbnLZWU",
+    "source_sha256": "06002b22902cab42467a7eb16b9c38e55c7e1f49a8c2ece7d10d7b3785fd93e0",
+    "target_digest": "90ed7a80e2b6af780703eadca072e60d85f6f43364779768b64de4fe80f3deba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Geno Nikolov"
+    ],
+    "locator": "Geno Nikolov’s contribution, PDF and printed p. 8, “Conjecture (G.N.)”; definition of the majorant, admissibility and snake conditions (a), (b) on p. 6.",
+    "path": "README.md",
+    "prior_credit": "Geno Nikolov posed the conjecture in the 2023 collection. TrureTuring records a formal refutation in D5.S3.Analytic.Chebyshev.SnakeChebyshevExpansionRefutation.result at commit b253d330cf4d798996da941c53ba792e34f46e40, using a continuous even convex majorant and a degree-six snake with a negative constant Chebyshev coefficient.",
+    "revision": "e8e8644acd962824c1f717c8b02e0867f380e102",
+    "sha256": "06002b22902cab42467a7eb16b9c38e55c7e1f49a8c2ece7d10d7b3785fd93e0"
+  },
+  "source_digest": "06002b22902cab42467a7eb16b9c38e55c7e1f49a8c2ece7d10d7b3785fd93e0",
+  "sources": {
+    "README.md": {
+      "sha256": "06002b22902cab42467a7eb16b9c38e55c7e1f49a8c2ece7d10d7b3785fd93e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Normed.Module.Convex\nimport Mathlib.RingTheory.Polynomial.Chebyshev\nimport Mathlib.Order.Fin.Basic\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- Conditions (a) and (b) for the oriented n-th snake of a majorant. -/\ndef nikolovIsSnake (μ : ℝ → ℝ) (n : ℕ) (ω : ℝ[X]) : Prop :=\n  ω.natDegree ≤ n ∧\n    (∀ x ∈ Set.Icc (-1 : ℝ) 1, |ω.eval x| ≤ μ x) ∧\n    ∃ τ : Fin (n + 1) → ℝ, StrictAnti τ ∧ τ 0 ≤ 1 ∧ -1 ≤ τ (Fin.last n) ∧\n      ∀ i : Fin (n + 1), ω.eval (τ i) = (-1) ^ (i : ℕ) * μ (τ i)\n\n/-- Nikolov's conjecture, including the nonzero admissible polynomial condition. -/\ndef wishpool_target_prop : Prop :=\n  ∀ μ : ℝ → ℝ, ContinuousOn μ (Set.Icc (-1) 1) →\n    (∀ x ∈ Set.Icc (-1 : ℝ) 1, 0 ≤ μ x) →\n    (∀ x ∈ Set.Icc (-1 : ℝ) 1, μ (-x) = μ x) →\n    ConvexOn ℝ (Set.Icc (-1 : ℝ) 1) μ →\n    ∀ n : ℕ,\n      (∃ p : ℝ[X], p ≠ 0 ∧ p.natDegree ≤ n ∧\n        ∀ x ∈ Set.Icc (-1 : ℝ) 1, |p.eval x| ≤ μ x) →\n      ∀ ω : ℝ[X], nikolovIsSnake μ n ω →\n        ∃ a : ℕ → ℝ, (∀ k, 0 ≤ a k) ∧\n          ω = ∑ k ∈ Finset.range (n + 1), C (a k) * Chebyshev.T ℝ (k : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "90ed7a80e2b6af780703eadca072e60d85f6f43364779768b64de4fe80f3deba"
+  },
+  "target_id": "proposition"
+}
